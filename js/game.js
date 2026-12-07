@@ -31,7 +31,9 @@
     r.globalCompositeOperation = "source-atop";
     r.fillStyle = "rgba(255,40,70,0.88)"; r.fillRect(0, 0, 256, 256);
   }
-  logo.onload = () => { buildBg(); buildRedZ(); };
+  logo.onload = () => { buildBg(); buildRedZ(); drawThumbs(); };
+  // images d'aperçu des jeux (menu « Plus de jeux »)
+  function drawThumbs() { if (!window.VZThumbs) return; document.querySelectorAll("canvas[data-thumb]").forEach((c) => window.VZThumbs.draw(c, c.dataset.thumb, logo)); }
   // Image de fond personnalisée (facultative) : déposer assets/img/background.jpg
   const customBg = new Image();
   let hasCustomBg = false;
@@ -357,7 +359,7 @@
 
   // ---------- écrans ----------
   function show(id) { $$(".screen:not(.modal)").forEach((s) => s.classList.toggle("active", s.id === "screen-" + id)); }
-  function openModal(id) { $("#screen-" + id).classList.add("active"); if (id === "settings") syncSettings(); A.duck(S.mode === "play"); if (S.mode === "play") S.paused = true; }
+  function openModal(id) { $("#screen-" + id).classList.add("active"); if (id === "settings") syncSettings(); if (id === "games") drawThumbs(); A.duck(S.mode === "play"); if (S.mode === "play") S.paused = true; }
   function closeModals() { $$(".screen.modal").forEach((s) => s.classList.remove("active")); A.duck(false); S.paused = false; }
 
   function startGame() {

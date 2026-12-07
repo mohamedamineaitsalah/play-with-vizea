@@ -278,3 +278,26 @@ a.game-card:hover { border-color: var(--green); transform: translateY(-2px); }
 .share-hint { margin-top: 12px; font-size: 12.5px; line-height: 1.5; color: var(--muted); text-align: center; }
 #app.rtl .share-hint { font-family: "Cairo", "Space Grotesk", sans-serif; }
 @keyframes pulse { 50% { opacity: .4; } }
+
+/* ===================== v6 : menu des jeux avec images ===================== */
+#screen-games .card { width: min(480px, 100%); }
+.games { display: grid; gap: 12px; margin-top: 8px; }
+.gcard { position: relative; display: block; width: 100%; padding: 0; border-radius: 20px; overflow: hidden; background: rgba(255,255,255,.04); border: 1px solid var(--line); color: #fff; text-decoration: none; text-align: left; transition: border-color .25s, transform .2s, box-shadow .25s; }
+a.gcard:hover, button.gcard:hover { border-color: var(--green); transform: translateY(-2px); box-shadow: 0 14px 34px rgba(30,215,96,.15); }
+.gcard:active { transform: scale(.98); }
+.gcard.current { border-color: rgba(30,215,96,.55); }
+.gcard:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+.gthumb { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #08090a; }
+.gnew { position: absolute; top: 10px; left: 10px; padding: 4px 11px; border-radius: 999px; background: var(--yellow); color: var(--ink); font-family: var(--ff-ui); font-weight: 700; font-size: 11px; letter-spacing: .12em; box-shadow: 0 6px 18px rgba(252,255,69,.35); }
+.ginfo { display: flex; align-items: center; gap: 12px; padding: 12px 14px; }
+.gt { flex: 1; min-width: 0; }
+.gt b { display: block; font-family: var(--ff-d); font-weight: 800; font-size: 19px; line-height: 1.2; }
+.gt small { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+.gbtn { flex: none; padding: 8px 14px; border-radius: 12px; background: rgba(255,255,255,.08); font-family: var(--ff-ui); font-weight: 700; font-size: 12px; letter-spacing: .1em; color: #fff; }
+.gbtn.go { background: var(--green); color: var(--ink); box-shadow: 0 6px 18px rgba(30,215,96,.3); }
+.gsoon { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 18px; border: 1px dashed rgba(255,255,255,.2); opacity: .65; }
+.gsoon-ico { flex: none; width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center; background: var(--ink); border: 1px solid rgba(30,215,96,.4); color: var(--green); font-weight: 700; font-size: 18px; }
+#app.rtl .ginfo, #app.rtl .gsoon { direction: rtl; text-align: right; }
+#app.rtl .gt b, #app.rtl .gt small, #app.rtl .gbtn, #app.rtl .gnew { font-family: "Cairo", "Space Grotesk", sans-serif; }
+#app.rtl .gnew { left: auto; right: 10px; }
+.gcard .gthumb { position: static; inset: auto; width: 100%; height: auto; }

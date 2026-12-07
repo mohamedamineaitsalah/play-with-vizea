@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#070809" />
+  <title>ViZea XO</title>
+  <meta name="description" content="PLAY WITH VIZEA — ViZea XO : bats l'IA ViZea au morpion, en mode Facile, Difficile ou Impossible." />
+  <link rel="icon" type="image/png" href="../../assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@300;500;700&family=Cairo:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="xo.css?v=20261207a" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="fx" aria-hidden="true"></canvas>
+
+    <header class="topbar">
+      <a class="back" href="../../index.html#games" aria-label="Jeux ViZea">
+        <span class="back-arr">←</span>
+        <img src="../../assets/img/favicon.png" alt="ViZea" />
+      </a>
+      <div class="lang-switch" id="lang-switch" role="group" aria-label="Langue / Language / اللغة">
+        <button data-lang="fr" aria-label="Français">FR</button>
+        <button data-lang="en" aria-label="English">EN</button>
+        <button data-lang="ar" class="ar-font" aria-label="الدارجة">دارجة</button>
+      </div>
+      <button class="icon-btn" id="btn-mute" aria-label="Son">
+        <svg viewBox="0 0 24 24" class="ico-on"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/></svg>
+        <svg viewBox="0 0 24 24" class="ico-off"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+      </button>
+    </header>
+
+    <main class="wrap">
+      <div class="title-row">
+        <img src="../../assets/img/logo-vizea.png" alt="ViZea" class="title-logo" />
+        <span class="title-xo">XO</span>
+      </div>
+      <p class="sub txt" data-i18n="sub"></p>
+
+      <div class="levels" id="levels" role="group">
+        <button data-level="easy"><i class="dot easy"></i><span data-i18n="easy"></span></button>
+        <button data-level="hard"><i class="dot hard"></i><span data-i18n="hard"></span></button>
+        <button data-level="impossible"><i class="dot imp"></i><span data-i18n="impossible"></span></button>
+      </div>
+
+      <div class="scores">
+        <div class="sc sc-you"><img class="sc-piece" id="sc-x" alt="X" /><b id="s-you">0</b><span class="txt" data-i18n="you"></span></div>
+        <div class="sc sc-draw"><span class="sc-eq">=</span><b id="s-draw">0</b><span class="txt" data-i18n="draws"></span></div>
+        <div class="sc sc-ai"><img class="sc-piece round" id="sc-o" alt="O" /><b id="s-ai">0</b><span class="txt" data-i18n="ai"></span></div>
+      </div>
+
+      <div class="status txt" id="status"></div>
+
+      <div class="board-wrap">
+        <div class="board" id="board">
+          <button class="cell" data-i="0" aria-label="1"></button>
+          <button class="cell" data-i="1" aria-label="2"></button>
+          <button class="cell" data-i="2" aria-label="3"></button>
+          <button class="cell" data-i="3" aria-label="4"></button>
+          <button class="cell" data-i="4" aria-label="5"></button>
+          <button class="cell" data-i="5" aria-label="6"></button>
+          <button class="cell" data-i="6" aria-label="7"></button>
+          <button class="cell" data-i="7" aria-label="8"></button>
+          <button class="cell" data-i="8" aria-label="9"></button>
+        </div>
+        <svg class="win-line" id="win-line" viewBox="0 0 300 300" aria-hidden="true"><line id="win-seg" x1="0" y1="0" x2="0" y2="0" /></svg>
+        <div class="result" id="result">
+          <div class="result-card">
+            <b class="result-title txt" id="result-title"></b>
+            <span class="result-sub txt" id="result-sub"></span>
+            <button class="btn-big" id="btn-again" data-i18n="again"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot">
+        <span class="streak txt" id="streak"></span>
+        <button class="link-btn txt" id="btn-reset" data-i18n="reset"></button>
+      </div>
+    </main>
+  </div>
+
+  <script src="../../js/audio.js?v=20261207a"></script>
+  <script src="xo.js?v=20261207a"></script>
+</body>
+</html>
